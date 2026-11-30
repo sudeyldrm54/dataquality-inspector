@@ -81,6 +81,35 @@ In the Week 4 prototype, the User Interface, File Handling, Error Message Handli
 - Data is processed in memory; no database is used in the initial version.
 - Streamlit and pandas were selected for rapid prototyping of a web interface and tabular data handling.
 
+## Installation and Setup
+### Prerequisites
+- Python 3.15.2
+- Streamlit 1.66.1
+- Pandas 3.1.0
+
+### Clone the Repository
+```bash
+git clone https://github.com/sudeyldrm54/dataquality-inspector.git
+cd dataquality-inspector
+```
+
+### Install Dependencies
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Run the Application
+```bash
+python -m streamlit run src/app.py
+```
+
+### Usage
+1. Open the application in your browser.
+2. Upload a CSV file.
+3. Review the dataset information and preview.
+4. Check missing values and duplicate records.
+5. Review the quality report and cleaning suggestions.
+6. Download the report if needed.
 
 ## GitHub Issues
 - [Issue #1: Define functional and non-functional requirements](https://github.com/sudeyldrm54/dataquality-inspector/issues/1)
