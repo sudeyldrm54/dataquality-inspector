@@ -1,40 +1,27 @@
 @startuml
-autonumber
-skinparam style strictuml
-skinparam BoxPadding 10
-skinparam ParticipantPadding 10
+title Figure 1.2 - End-to-End Data Inspection Flow
 
-actor "User" as User
-box "Data Quality Inspector System" #LightYellow
-participant "User Interface\n(Web Browser)" as UI
-participant "File Handling\nComponent" as FileHandler
-participant "Error Message\nHandling" as ErrorHandler
-participant "Data Quality Analysis\nComponent" as Analyzer
-participant "Report Generation\nComponent" as Reporter
-participant "Cleaning & Comparison\nComponent" as Cleaner
-end box
+start
 
-== Phase 1: Upload & File Validation ==
-User -> UI: Upload CSV file
-UI -> FileHandler: Send raw file stream
-alt File corrupted / invalid schema
-    FileHandler -> ErrorHandler: Trigger file reading error
-    ErrorHandler --> UI: Display validation error
-    UI --> User: Show error alert
-else Valid CSV format
-    FileHandler -> Analyzer: Forward validated dataset
-    
-    == Phase 2: Quality Inspection & Reporting ==
-    Analyzer -> Analyzer: Detect anomalies, missing values & types
-    Analyzer -> Reporter: Pass detected issues & analysis metrics
-    Reporter --> UI: Deliver quality report & cleaning suggestions
-    UI --> User: Render inspection dashboard
-end
+:User uploads a CSV dataset;
+:Streamlit receives the file;
+:File Handling reads the uploaded file;
 
-== Phase 3: User Approval & Safe Cleaning ==
-User -> UI: Approve suggested cleaning actions
-UI -> Cleaner: Dispatch user-approved cleaning rules
-Cleaner -> Cleaner: Execute transformations (Original preserved)
-Cleaner --> UI: Return cleaned dataset & Before/After diff
-UI --> User: Enable download & show comparative summary
+if (Can the file be read?) then (Yes)
+    :Create pandas DataFrame;
+    :Display dataset information;
+    :Display dataset preview;
+    :Analyze missing values;
+    :Detect duplicate records;
+    :Generate structured quality report;
+    :Generate cleaning suggestions;
+    :Display report and suggestions;
+    :User reviews the results;
+    :Download quality report;
+else (No)
+    :Display error message;
+    :Stop analysis;
+endif
+
+stop
 @enduml
