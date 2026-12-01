@@ -1,115 +1,186 @@
 # DATA QUALITY INSPECTOR
 
-## Project Description
-Data Quality Inspector is a web-based system designed to assess and improve the quality of structured datasets. Datasets may contain missing values, duplicate records, inconsistent categories, invalid entries, and unusual numerical values. Detecting these issues manually can be difficult and time-consuming, potentially leading to unreliable analyses and decisions. The system aims to help users identify data quality problems, review possible improvements, and make informed decisions about cleaning their datasets.
+## Project Overview
+ Data Quality Inspector is a web-based application developed to help students, researchers, and data analysts inspect the quality of structured datasets. It identifies common data quality issues, including missing values and duplicate records, and presents the analysis results through a structured quality report.
+ The application also provides data cleaning suggestions to help users understand possible ways to address detected issues. Users can inspect the results through a simple web interface without writing complex data analysis code.
 
-## Objective
-The main objective is to develop a web-based system that evaluates dataset quality, detects common data issues, and recommends appropriate cleaning actions. Users will be able to review and approve suggested changes before they are applied. The system is also planned to generate data quality reports and support comparisons between datasets before and after cleaning.
+## Problem
+ Structured datasets may contain missing values, duplicate records, and other quality issues that can affect the reliability of data analysis. Identifying these problems manually can be time-consuming and difficult, especially for users without advanced programming knowledge.
+ Data Quality Inspector addresses this problem by providing an accessible tool for inspecting datasets, identifying common quality issues, and presenting the results in an understandable format.
 
-## Target Users
-The target users are students, researchers, and data analysts who work with structured datasets. The system is intended for users who want to inspect and clean their data without writing complex code or using advanced data analysis tools.
+## Objectives
+The main objectives of the project are:
+- To develop a web-based interface for dataset inspection.
+- To identify missing values and duplicate records.
+- To generate structured data quality reports.
+- To provide cleaning suggestions based on detected issues.
+- To make dataset quality assessment easier for students, researchers, and data analysts.
 
-## Technologies
-- Programming language: Python
-- Web framework: Streamlit
-- Data processing: pandas
-- User interface: Web-based interface (Streamlit)
-- Storage approach: In-memory processing during the user session (no database in the initial version)
-
-## Features
-
-### Implemented (Week 4 prototype)
-- Upload a CSV dataset (FR-01).
-- Automatic encoding fallback (UTF-8, then Latin-1).
-- Dataset summary: file name, number of rows and number of columns.
-- Preview of the first 10 rows.
-- Detection of missing values (total, ratio, and per column) (FR-02).
-- Detection of duplicate rows (FR-02).
-- Error messages for empty or unreadable files (NFR-02).
-- The original data is only read, not modified.
-
-### Implemented (Week 5 core implementation)
-- Single-column structural plausibility warning for non-tabular text files saved with a `.csv` extension (NFR-02).
-- Generate structured data quality reports summarizing check statuses (`Completed`, `Issues Found`, `Passed`) with downloadable CSV export (`data_quality_report.csv`) (FR-03).
-- Suggest possible data cleaning actions based on detected issues (mean imputation for numeric columns, mode imputation for categorical/text columns, and review for duplicate rows) (FR-04).
-- Modular separation of data quality analysis, report generation, and cleaning suggestion logic into `src/data_quality.py`.
-
-### Implemented (Week 6 testing and validation)
-- 23 test cases designed: 5 unit, 6 integration, 6 system/UI, 6 boundary.
-- 23 automated tests (unit, integration, boundary) in `tests/test_data_quality.py`; all passed in the final run.
-- Analysis time measured on a 10,000-row dataset (NFR-01).
-
-### Planned
-- Detect inconsistent values and invalid entries.
-- Identify potentially unusual numerical values for user review.
-- Allow users to review and approve proposed changes before applying them (FR-05).
-- Preserve the original dataset during cleaning.
-- Compare data quality before and after cleaning (FR-06).
+## Main Features
+The following features are currently implemented:
+- **CSV File Upload:** Users can upload a dataset through the web interface.
+- **File Reading and Validation:** The application attempts UTF-8 encoding first and uses Latin-1 as a fallback.
+- **Dataset Information:** Displays the file name, number of rows, and number of columns.
+- **Data Preview:** Shows the first 10 rows of the uploaded dataset.
+- **Missing Value Detection:** Calculates total missing values, missing value ratios, and missing values per column.
+- **Duplicate Detection:** Identifies duplicate rows in the dataset.
+- **Quality Report:** Generates a structured report with check statuses such as Completed, Issues Found, and Passed.
+- **Report Download:** Allows users to download the generated quality report as a CSV file.
+- **Cleaning Suggestions:** Provides recommendations such as mean imputation for numerical columns, mode imputation for categorical or text columns, and reviewing duplicate records.
+- **Error Handling:** Displays error messages when an uploaded file is empty or cannot be read.
 
 
-## Scope
+## Architecture
+The application follows a modular architecture consisting of the following components:
+- **User Interface:** Provides the web interface through Streamlit.
+- **File Handling:** Reads uploaded files and converts them into pandas DataFrames.
+- **Error Handling:** Manages invalid, empty, or unreadable input files.
+- **Data Quality Analysis:** Detects missing values and duplicate records.
+- **Report Generation:** Creates a structured data quality report.
+- **Cleaning Suggestions:** Generates recommendations based on detected data quality issues.
 
-### In Scope
-- CSV file upload and validation.
-- Detection and reporting of common data quality issues.
-- Cleaning suggestions for user review.
-- Basic data quality summaries.
-- Comparison of results before and after approved cleaning actions.
+The main application interface is implemented in `src/app.py`, while data quality analysis and cleaning suggestion functions are organized in `src/data_quality.py`.
 
-### Out of Scope (Initial Version)
-- Real-time data processing.
-- Distributed or big-data processing.
-- Advanced machine-learning-based automatic correction.
-- Automatic data collection from external sources.
-- Excel support in the initial version.
+The application processes uploaded datasets in memory and does not require a database.
 
-## System Architecture
-The proposed system follows a modular architecture with separate components for:
-- User Interface
-- File Handling
-- Error Message Handling
-- Data Quality Analysis
-- Report Generation
-- Cleaning and Comparison
+## Technology Stack
+| Technology | Purpose |
+|---|---|
+| Python 3.15.2 | Main programming language |
+| Streamlit 1.66.1 | Web application framework |
+| pandas 3.1.0 | Data processing and analysis |
+| Git | Version control |
+| GitHub | Source code hosting and project management |
 
-In the Week 4 prototype, the User Interface, File Handling, Error Message Handling, and an initial version of the Data Quality Analysis component were implemented. In Week 5, the analytical, reporting, and cleaning suggestion functions were separated into `src/data_quality.py` alongside the Streamlit interface in `src/app.py`.
-
-## Design Decisions
-- The first version focuses on CSV files.
-- Cleaning actions will require user approval.
-- Approved cleaning actions are planned to operate on a working copy so that the original dataset remains unchanged.
-- Data is processed in memory; no database is used in the initial version.
-- Streamlit and pandas were selected for rapid prototyping of a web interface and tabular data handling.
-
-## Installation and Setup
+## Installation
 ### Prerequisites
-- Python 3.15.2
-- Streamlit 1.66.1
-- Pandas 3.1.0
-
+- Python
+- pip
+- Git
 ### Clone the Repository
+
 ```bash
 git clone https://github.com/sudeyldrm54/dataquality-inspector.git
 cd dataquality-inspector
 ```
 
 ### Install Dependencies
+
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### Run the Application
+## Configuration
+
+No additional configuration or database setup is required.
+
+The application processes uploaded datasets in memory during the user session. Project dependencies are listed in `requirements.txt`.
+
+## Running the Project
+
+To start the application, run:
+
 ```bash
 python -m streamlit run src/app.py
 ```
 
-### Usage
-1. Open the application in your browser.
-2. Upload a CSV file.
-3. Review the dataset information and preview.
-4. Check missing values and duplicate records.
-5. Review the quality report and cleaning suggestions.
-6. Download the report if needed.
+After executing the command, Streamlit opens the application in a web browser. If it does not open automatically, use the local URL displayed in the terminal.
+
+## Running Tests
+
+The automated unit, integration, and boundary tests are located in:
+
+`tests/test_data_quality.py`
+
+To execute the automated tests, run:
+
+```bash
+python -m unittest tests.test_data_quality -v
+```
+
+The project includes 21 test cases:
+
+- 5 Unit Tests
+- 6 Integration Tests
+- 6 System/UI Tests
+- 4 Boundary Tests
+
+Of these, 15 tests were executed automatically, while the 6 System/UI tests were performed manually.
+
+All 21 test cases passed during the completed testing process.
+
+## Usage
+
+1. Start the application using the Streamlit command.
+2. Open the application in your web browser.
+3. Upload a CSV dataset.
+4. Review the dataset information and data preview.
+5. Inspect the missing value analysis.
+6. Review the duplicate detection results.
+7. Examine the generated data quality report.
+8. Review the suggested cleaning actions.
+9. Download the quality report if needed.
+
+## Screenshots / Demo
+
+<img width="1808" height="885" alt="test1" src="https://github.com/user-attachments/assets/e84fc865-da17-4ca7-81d1-bd43456d3844" />
+
+<img width="1831" height="845" alt="test2" src="https://github.com/user-attachments/assets/b8c3f668-fbf4-48d9-b965-daab3dd4c901" />
+
+<img width="1870" height="835" alt="test3" src="https://github.com/user-attachments/assets/5880de2b-f17b-4a9d-b6f2-d480eb2fa965" />
+
+
+## Repository Structure
+
+```text
+dataquality-inspector/
+│
+├── src/
+│   ├── app.py
+│   └── data_quality.py
+│
+├── tests/
+│   └── make_test_files.py
+│
+├── test_data/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## Known Limitations
+
+- The current analysis focuses on missing values and duplicate records.
+- Inconsistent categories, invalid entries, and unusual numerical values are not currently analyzed.
+- Cleaning suggestions are provided for user review but are not automatically applied.
+- Interactive cleaning approval and execution have not yet been implemented.
+- Before-and-after data quality comparison has not yet been implemented.
+- Whitespace-only cells are not currently treated as missing values by the analysis.
+
+## Future Improvements
+
+Possible future improvements include:
+
+- Implementing interactive cleaning approval and execution.
+- Adding before-and-after data quality comparisons.
+- Expanding data quality checks to identify inconsistent categories and invalid entries.
+- Improving the handling of whitespace-only values.
+- Adding further validation and testing for different dataset structures.
+
+## Authors
+
+**Sude Nur Yıldırım**  
+Software Engineering Department  
+Altınbaş University
+
+## References
+
+- [Python Documentation](https://docs.python.org/3/)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+- [pandas Documentation](https://pandas.pydata.org/docs/)
+- [GitHub Repository](https://github.com/sudeyldrm54/dataquality-inspector)
+
 
 ## GitHub Issues
 - [Issue #1: Define functional and non-functional requirements](https://github.com/sudeyldrm54/dataquality-inspector/issues/1)
