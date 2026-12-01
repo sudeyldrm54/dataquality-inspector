@@ -1,37 +1,26 @@
 @startuml
-title Figure 1.1 - High-Level System Architecture of Data Quality Inspector
+title Figure 1.1 - Implemented System Architecture
 
 left to right direction
 skinparam componentStyle rectangle
-skinparam shadowing false
-skinparam packageStyle rectangle
 
 actor User
 
-rectangle "Data Quality Inspector System" {
-    component "User Interface\n(Web Browser)" as UI
-    component "File Handling\nComponent" as FH
-    component "Data Quality Analysis\nComponent" as DA
-    component "Report Generation\nComponent" as RG
-    component "Cleaning and Data\nComparison Component" as CC
-    component "Error Message\nHandling" as EH
+component "Streamlit User Interface\nsrc/app.py" as UI
+component "File Handling" as FH
+component "Data Quality Analysis\nsrc/data_quality.py" as DQ
+component "Report Generation" as RG
+component "Cleaning Suggestions" as CS
+component "Results Display\nand Report Download" as OUT
 
-    UI --> FH : Upload CSV file
-    FH --> DA : Validated dataset
-    DA --> RG : Detected issues\nand analysis results
-    RG --> UI : Quality report\nand cleaning suggestions
-    UI --> CC : User-approved\ncleaning action
-    CC --> UI : Cleaned dataset\nand before/after summary
-    FH --> EH : File reading error
-    EH --> UI : Display error message
-}
-
-User --> UI : Upload dataset\nReview report\nApprove cleaning
-
-note bottom of CC
-Cleaning actions are applied
-only after user approval.
-The original dataset is preserved.
-end note
+User --> UI : Upload dataset
+UI --> FH : Uploaded file
+FH --> DQ : Readable DataFrame
+DQ --> RG : Missing values\nand duplicate results
+DQ --> CS : Detected issues
+RG --> OUT : Structured quality report
+CS --> OUT : Advisory suggestions
+OUT --> User : Display results\nand download report
 
 @enduml
+
